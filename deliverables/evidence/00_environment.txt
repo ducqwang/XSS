@@ -1,0 +1,5 @@
+# Minh chứng: môi trường
+## python --version
+Python 3.11.9
+## node --version
+v18.20.8
