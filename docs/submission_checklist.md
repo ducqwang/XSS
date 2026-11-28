@@ -20,6 +20,7 @@
 
 | Tài liệu | Vị trí | Trạng thái |
 |---|---|---|
+| Script thực nghiệm demo toàn diện | [demo.py](../demo.py), [demo.ps1](../demo.ps1) | ✅ (5/5 bước) |
 | Kiến trúc & cơ chế | [docs/architecture.md](architecture.md) | ✅ |
 | Danh sách ca kiểm thử | [docs/test_cases.md](test_cases.md) | ✅ |
 | Báo cáo kiểm thử | [docs/test_report.md](test_report.md) | ✅ |

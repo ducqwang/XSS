@@ -19,6 +19,8 @@ Yêu cầu gốc của giảng viên: xem [đề bài.md](đề%20bài.md).
 ```
 XSS/
 ├── đề bài.md                  # Yêu cầu gốc của giảng viên
+├── demo.py                    # Script thực nghiệm demo tự động/tương tác (5 bước)
+├── demo.ps1                   # Wrapper PowerShell chạy nhanh demo
 ├── exploit.py                 # HTTP server cục bộ host w.js (chỉ host tĩnh, chặn path traversal)
 ├── webroot/
 │   └── w.js                   # Mô hình MÔ PHỎNG worm trên dữ liệu giả lập (không gọi mạng)

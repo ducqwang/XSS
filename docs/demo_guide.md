@@ -3,7 +3,32 @@
 > Tất cả lệnh dưới đây đã được **chạy và xác minh** trên Windows 11, Python 3.11.9, Node.js v18.20.8.
 > Demo là **mô phỏng cục bộ** + kiểm thử HTTP server trên `127.0.0.1`; **không** tấn công hệ thống thật.
 
-## 0. Điều kiện tiên quyết
+## 0. Chạy nhanh toàn bộ thực nghiệm bằng 1 lệnh (Khuyên dùng)
+
+Dự án đã tích hợp sẵn script thực nghiệm demo tự động hóa toàn diện 5 bước:
+```powershell
+# Chế độ tương tác từng bước (phù hợp khi thuyết trình slide hoặc quay video có dừng giải thích)
+python demo.py
+# hoặc trên PowerShell:
+.\demo.ps1
+
+# Chế độ tự động chạy mượt mà từ đầu đến cuối (mỗi bước tự dừng 2 giây)
+python demo.py --auto --delay 2
+
+# Chạy riêng lẻ một bước bất kỳ (ví dụ: Bước 2 kiểm tra bypass payload 47/250)
+python demo.py --step 2
+
+# Chạy và tự động xuất file log minh chứng ra deliverables/evidence/
+python demo.py --auto --save-log
+```
+
+---
+
+## 1. Hướng dẫn chạy thủ công từng lệnh độc lập
+
+Dành cho trường hợp muốn thao tác và quan sát chi tiết từng lệnh riêng rẽ.
+
+### Điều kiện tiên quyết
 - Windows có **Python 3** và **Node.js** trong PATH. Kiểm tra:
   ```powershell
   python --version
