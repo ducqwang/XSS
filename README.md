@@ -32,6 +32,7 @@ XSS/
 │   ├── test_cases.md           # 16 ca kiểm thử (PASS/FAIL/NOT RUN/BLOCKED)
 │   ├── test_report.md          # Báo cáo kiểm thử (kết quả thật + hạn chế)
 │   ├── slide_outline.md        # Dàn ý 10 slide
+│   ├── slide_presentation_script.md # Kịch bản thuyết trình slide chi tiết (chia đều 3 người)
 │   ├── video_script.md         # Kịch bản video < 10 phút
 │   ├── demo_guide.md           # Hướng dẫn chạy demo (PowerShell, đã xác minh)
 │   └── submission_checklist.md # Checklist nộp bài

@@ -24,6 +24,7 @@
 | Danh sách ca kiểm thử | [docs/test_cases.md](test_cases.md) | ✅ |
 | Báo cáo kiểm thử | [docs/test_report.md](test_report.md) | ✅ |
 | Dàn ý slide | [docs/slide_outline.md](slide_outline.md) | ✅ |
+| Kịch bản thuyết trình slide (3 người) | [docs/slide_presentation_script.md](slide_presentation_script.md) | ✅ |
 | Kịch bản video | [docs/video_script.md](video_script.md) | ✅ |
 | Hướng dẫn demo | [docs/demo_guide.md](demo_guide.md) | ✅ |
 | Bộ kiểm thử tự động | [tests/run_all.py](../tests/run_all.py) | ✅ (12/12 PASS) |
