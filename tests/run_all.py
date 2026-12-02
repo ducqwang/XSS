@@ -111,7 +111,7 @@ def test_wjs_sim(node_ok):
     out = r.stdout
     need = [
         "kết bạn: 'alice' -> 'samy'",
-        "Tài khoản này đã bị Hack bởi 23001918",
+        "Tài khoản này đã bị Hack bởi 23001927",
         "self-propagation",
         "KẾT THÚC DEMO",
     ]

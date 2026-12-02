@@ -52,7 +52,7 @@ Bản gọn (chỉ PASS/FAIL): `python payload/check_length.py --quiet`.
 node webroot/w.js
 ```
 **Kỳ vọng:** log các bước — "kết bạn: 'alice' -> 'samy'", "Đổi About me", "Ghi lại payload ... (self-propagation)",
-kết quả hồ sơ `alice` (friends=["samy"], About me = "Tài khoản này đã bị Hack bởi 23001918", infected=true),
+kết quả hồ sơ `alice` (friends=["samy"], About me = "Tài khoản này đã bị Hack bởi 23001927", infected=true),
 và dòng cuối `KẾT THÚC DEMO — không có request thật nào được gửi`.
 
 ## 3. Khởi động HTTP server host w.js (T11)

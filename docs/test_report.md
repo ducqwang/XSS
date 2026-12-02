@@ -6,6 +6,10 @@
 > ⚠️ **QUAN TRỌNG:** **Chưa khai thác Stored XSS trên ứng dụng web thật.** Mọi kết quả chỉ về
 > mã tiện ích, mô hình mô phỏng và HTTP server cục bộ. Không tuyên bố "đã khai thác thành công"
 > cho tới khi kiểm thử trên ứng dụng lab phù hợp.
+>
+> 🆕 **Cập nhật (lab cục bộ):** Đã bổ sung `lab/app.py` (ứng dụng Elgg rút gọn có lỗ hổng cố ý),
+> `webroot/x.js` (worm thật cho lab) và `lab/test_lab.py`. Kết quả: **27/27 PASS**; đã xác minh
+> Stored XSS + lan truyền thật trong Chromium headless. Chi tiết: [lab_report.md](lab_report.md).
 
 ## 1. Môi trường kiểm thử thực tế
 - Hệ điều hành: Windows 11 (shell: PowerShell; kiểm thử chạy qua Python/Node).

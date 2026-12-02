@@ -21,7 +21,7 @@
 | T4 | Tải JS ngoài | Payload đã seed + server chạy | Nạn nhân giả lập xem profile attacker | Có `GET /w.js` trong log server | **BLOCKED** | Chưa có app render profile |
 | T5 | Thực thi mã JS | T4 đạt | Mở DevTools Console khi xem profile | Không lỗi CSP/CORS; token đọc được | **BLOCKED** | Phụ thuộc CSP/encoding app |
 | T6 | Tự động kết bạn (thật) | T5 đạt | Quan sát danh sách bạn của nạn nhân | Nạn nhân có friend = attacker | **BLOCKED** | Chỉ mô phỏng được (T10) |
-| T7 | Đổi About me (thật) | T5 đạt | Xem profile nạn nhân | About me = "Tài khoản này đã bị Hack bởi 23001918" | **BLOCKED** | Chỉ mô phỏng được (T10) |
+| T7 | Đổi About me (thật) | T5 đạt | Xem profile nạn nhân | About me = "Tài khoản này đã bị Hack bởi 23001927" | **BLOCKED** | Chỉ mô phỏng được (T10) |
 | T8 | Self-propagation (thật) | T6, T7 đạt | Nạn nhân giả lập #2 xem profile #1 | Payload lây sang #2; T6–T7 lặp lại | **BLOCKED** | Không chạy trên hệ thống thật |
 | T9 | Guard chống tự lặp (trên app) | Attacker xem lại profile mình | Quan sát hành vi | Worm bỏ qua, không phá dữ liệu attacker | **BLOCKED** | Logic guard đã có trong mô phỏng (T10) |
 | T10 | Mô phỏng luồng worm | `webroot/w.js` | `node webroot/w.js` | Log đủ: kết bạn → About me → ghi lại Brief → giải thích lan truyền | **PASS** | Log đủ 4 mốc; `run_all.py` kiểm chuỗi |

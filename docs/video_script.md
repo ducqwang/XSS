@@ -1,32 +1,35 @@
-# Kịch bản video thuyết trình (mục tiêu ~9 phút, dưới 10 phút)
+# Kịch bản video thuyết trình (~10 phút, dưới 10 phút)
 
-> **Trung thực:** demo trong video là **mô hình mô phỏng cục bộ** + kiểm thử HTTP server trên localhost,
-> **không** phải khai thác Stored XSS trên hệ thống thật. Người quay **không** được nói/hàm ý rằng đã tấn công
-> thành công một ứng dụng thật. Mọi thao tác đều chạy thật trên máy nhóm và quay lại màn hình.
+> **Bản cập nhật:** dùng lab thật `lab/` (Elgg rút gọn, `127.0.0.1`), payload **48/250**, kiểm thử **27/27 PASS**.
+> Kịch bản nói chi tiết theo từng slide: [`docs/slide_presentation_script.md`](slide_presentation_script.md).
+> Hướng dẫn thao tác từng bước + lời thoại: [`docs/lab_report.md`](lab_report.md).
 >
-> Video đặt **unlisted** trên YouTube. Thành viên:
-> - **Quang** — Nguyễn Đức Quang (23001918), nhóm trưởng: mở đầu, tổng hợp, demo.
-> - **Tài** — Nguyễn Văn Tài (23001927): Stored XSS, giới hạn payload, web server.
-> - **M.Quang** — Hà Minh Quang (23001916): sơ đồ, minh chứng, phòng chống, kết luận.
+> **Trung thực:** toàn bộ demo chạy trên lab cục bộ với tài khoản giả lập; **không** tấn công hệ thống thật.
+> Video đặt **unlisted** trên YouTube. Nhóm 3: Quang (23001927), Tài (23001927), Minh Quang (23001916).
 
-| Mốc | Người | Mở gì trên màn hình | Thao tác | Lời thoại (tiếng Việt) | Kết quả dự kiến |
+| Mốc | Người | Màn hình | Thao tác | Lời thoại (tóm tắt) | Kết quả |
 |---|---|---|---|---|---|
-| 00:00–00:40 | Quang | Slide 1 | Hiện slide giới thiệu | "Xin chào thầy và các bạn. Nhóm em gồm 3 thành viên: em là Quang nhóm trưởng, bạn Tài và bạn Minh Quang. Hôm nay nhóm trình bày đề tài XSS Worm tự lan truyền qua trường Brief Description giới hạn 250 ký tự. Em xin nói trước: phần demo của nhóm là mô phỏng an toàn trong môi trường cục bộ, không tấn công hệ thống thật." | Khán giả nắm đề tài, nhóm, phạm vi |
-| 00:40–01:40 | Tài | Slide 2 + sơ đồ luồng | Chỉ vào sơ đồ input→storage→display | "XSS cho phép chèn JavaScript chạy trong trình duyệt nạn nhân. Với Stored XSS, mã được lưu trong máy chủ — ở đây là trường mô tả hồ sơ — rồi hiển thị lại cho người khác mà không được mã hóa, nên trình duyệt thực thi nó." | Hiểu Stored XSS & luồng dữ liệu |
-| 01:40–02:40 | M.Quang | Slide 3 + sequence diagram | Chỉ chu trình lây lan | "Điểm biến một XSS thành worm là khả năng tự nhân bản: khi chạy, mã tự ghi lại chính nó vào hồ sơ nạn nhân, nên người xem tiếp theo lại bị lây. Trong bài, worm làm 3 việc: tự kết bạn với attacker, đổi About me, và ghi lại payload vào Brief Description." | Phân biệt XSS thường vs worm |
-| 02:40–03:50 | Tài | Slide 4 + terminal | Chạy `python payload/check_length.py` | "Trường Brief Description chỉ cho 250 ký tự nên không thể chứa cả worm. Giải pháp là chỉ đặt một đường dẫn tới file JavaScript bên ngoài. Như các bạn thấy, payload chỉ 47 trên 250 ký tự — kết quả PASS." | Terminal in `[PASS] 47/250` |
-| 03:50–04:50 | Tài → M.Quang | Slide 5 + sơ đồ kiến trúc | Chỉ 3 thành phần | "Kiến trúc gồm trình duyệt nạn nhân, ứng dụng web, và web server host file w.js. Cần phân biệt ba giới hạn: 250 ký tự chỉ áp cho chuỗi trong hồ sơ; file ngoài dài tùy ý; còn mã có chạy được hay không do CSP, encoding và Same-Origin quyết định." | Hiểu vai trò JS ngoài |
-| 04:50–06:00 | Quang | Slide 6 + terminal | Chạy `node webroot/w.js` | "Vì nhóm chưa xác nhận được ứng dụng lab thật, chúng em xây mô hình mô phỏng trên dữ liệu người dùng giả lập. Chạy mô hình, các bạn thấy log từng bước: kết bạn với Samy, đổi About me thành 'Tài khoản này đã bị Hack bởi 23001918', và ghi lại payload. Lưu ý mô hình chỉ in log, không gửi request thật." | Log mô phỏng đủ 3 hành vi |
-| 06:00–07:10 | Quang → Tài | Slide 7 + terminal | Chạy `python tests/run_all.py` | "Toàn bộ kiểm thử cục bộ gom vào một lệnh. Kết quả 12 trên 12 PASS: cú pháp, độ dài payload, mô phỏng, và HTTP server. Đáng chú ý là server trả đúng Content-Type, khớp nội dung file, và chặn được truy cập file ngoài thư mục — thử path traversal đều trả 404." | Terminal in `12/12 PASS` |
-| 07:10–08:00 | M.Quang | Slide 8 | Chỉ bảng trạng thái | "Nhóm em muốn trung thực về giới hạn: các ca khai thác trên ứng dụng thật hiện đang BLOCKED vì chưa có môi trường lab được xác nhận. Nhóm không tuyên bố đã tấn công thành công hệ thống thật. Các thông số như IP, endpoint vẫn là placeholder." | Khán giả hiểu rõ phạm vi |
-| 08:00–09:00 | M.Quang | Slide 9 | Chỉ bảng phòng chống + hộp HttpOnly | "Về phòng chống: quan trọng nhất là mã hóa output (chống CWE-79) để thẻ script thành văn bản vô hại. Kết hợp sanitization, CSP chặn JS ngoài, và anti-CSRF + SameSite chặn request sửa hồ sơ (CWE-352). Một điểm dễ nhầm: cookie HttpOnly KHÔNG chặn được worm này, vì nó không đọc cookie mà chạy cùng origin và để trình duyệt tự đính cookie vào request." | Hiểu biện pháp theo lớp + điểm HttpOnly |
-| 09:00–09:40 | Quang | Slide 10 | Hiện phân công + khai báo AI | "Kết lại, nhóm đã mô phỏng an toàn cơ chế worm và phân tích phòng chống. Phân công: em làm tổng hợp và mã, bạn Tài phần kỹ thuật Stored XSS và web server, bạn Minh Quang phần sơ đồ và phòng chống. Về AI: nhóm dùng ở mức đồng sáng tạo — ý tưởng và phạm vi do nhóm quyết định, AI hỗ trợ soạn thảo, nhóm kiểm thử và chịu trách nhiệm. Em cảm ơn thầy và các bạn đã lắng nghe." | Tổng kết, phân công, khai báo AI |
+| 00:00–00:35 | Quang | Slide 1 | Mở slide tiêu đề | "Nhóm em gồm 3 thành viên. Đề tài: tái hiện Self-Propagation XSS Worm qua Brief Description 250 ký tự. Demo chạy trên lab cục bộ, tài khoản giả, không tấn công hệ thống thật." | Nắm đề tài + phạm vi |
+| 00:35–01:25 | Tài | Slide 2 | Chỉ sơ đồ 4 bước | "Stored XSS là OWASP A03/CWE-79: nhập payload, server lưu, render không encode, trình duyệt thực thi. Điểm chí tử là thiếu output encoding." | Hiểu Stored XSS |
+| 01:25–02:30 | Minh Quang | Slide 3 | Chỉ bảng XSS thường vs worm; hộp Samy | "Worm tự nhân bản: ghi lại chính nó vào hồ sơ nạn nhân. Năm 2005, Samy worm trên MySpace lây hơn 1 triệu hồ sơ trong chưa đầy 24 giờ. Lab mô phỏng đúng 3 hành vi: kết bạn, đổi About me, ghi lại payload." | Phân biệt XSS vs worm |
+| 02:30–03:25 | Tài | Slide 4 + terminal | Chạy `python3 payload/check_length.py --file payload/lab_payload.txt` | "Self-contained worm hơn 1000 ký tự, không vừa 250. Nhóm chỉ lưu con trỏ `<script src=...>` dài 48 ký tự; toàn bộ logic nằm ở `x.js`." | Terminal in `48/250 PASS` |
+| 03:25–04:10 | Tài | Slide 5 | Chỉ sơ đồ 3 thành phần | "Trình duyệt nạn nhân, app Elgg lab cổng 5000, web server attacker cổng 8000. Script tải cross-origin nhưng chạy same-origin nên đọc được token và gửi cookie." | Hiểu kiến trúc |
+| 04:10–05:00 | Quang | Slide 6 + terminal | Chạy `python3 lab/run_lab.py` | "Demo 5 bước: chạy lab, Samy dán payload, Alice mở profile Samy, worm chạy, Boby mở profile Alice và bị lây." | Hai server chạy |
+| 05:00–05:45 | Tài | Trình duyệt | Đăng nhập `samy` → Edit profile → dán payload → Save | "Payload chỉ 48 trên 250. DevTools Elements cho thấy thẻ script nằm trong Brief — đây là sink XSS." | Bộ đếm `48/250`; DOM có `<script>` |
+| 05:45–06:40 | Quang | Trình duyệt + DevTools | Đăng nhập `alice`, mở `/profile/samy`, mở Network/Console | "Alice chỉ cần xem hồ sơ Samy. Trình duyệt tải `x.js`, rồi gửi 2 POST bằng phiên Alice. HttpOnly không cứu được vì trình duyệt tự gửi cookie same-origin." | `GET /x.js` + 2 POST; Console là Alice |
+| 06:40–07:20 | Quang | Hồ sơ Alice + `/lab/state` | Chỉ About me, Brief; mở `/lab/state` | "About me đã đổi thành 'Tài khoản này đã bị Hack bởi 23001927'. Brief trông trống nhưng chứa lại payload. Alice đã kết bạn Samy." | Alice bị nhiễm |
+| 07:20–08:00 | Minh Quang | Trình duyệt | Đăng nhập `boby`, mở `/profile/alice`; mở `/lab/state` | "Boby không mở hồ sơ Samy, chỉ mở hồ sơ Alice nhưng vẫn bị lây. Đây là self-propagation: Samy → Alice → Boby." | Boby bị nhiễm |
+| 08:00–08:40 | Tài | Slide 8 | Chỉ code `x.js` | "Bốn khối: đọc token, tái tạo payload từ `currentScript.src`, gửi 2 POST bằng fetch, redirect. Worm không đọc cookie nhưng trình duyệt tự gửi cookie same-origin." | Hiểu code worm |
+| 08:40–09:20 | Minh Quang | Slide 9 | Chỉ bảng đối chiếu + phòng chống | "Lab dùng đúng chuỗi: render không encode → thực thi → đọc token + POST → tự nhân bản. Samy/MySpace và Elgg thật cũng cùng cơ chế. Phòng chống: output encoding, sanitization, CSP, anti-CSRF + SameSite. HttpOnly không đủ." | Hiểu đối chiếu + phòng chống |
+| 09:20–09:50 | Quang | Slide 10 + terminal | Chỉ phân công, khai báo AI; chạy `python3 lab/test_lab.py` | "Kết quả 27/27 PASS. Phân công: Quang tổng hợp/lab/demo, Tài Stored XSS/payload/web server, Minh Quang sơ đồ/slide/phòng chống. AI mức 2 — đồng sáng tạo; nhóm kiểm chứng và chịu trách nhiệm. Cảm ơn thầy và các bạn." | `27/27 PASS`; kết thúc |
 
 ---
 
 ## Ghi chú quay dựng
-- **Chừa ~5–10 giây** đệm giữa các mốc để chuyển cảnh/giải thích; nếu tổng vượt, rút gọn slide 2 và 5.
-- **Thao tác terminal nên chuẩn bị trước** (mở sẵn thư mục `D:\Computer Security`) để chạy gọn, tránh gõ sai khi quay.
-- **Ba lệnh demo đã xác minh chạy được** (xem `docs/demo_guide.md`): `check_length.py`, `node webroot/w.js`, `tests/run_all.py`, và khởi động `exploit.py`.
-- **Không dựng cảnh** mô tả việc đăng nhập nạn nhân, sửa hồ sơ thật hay lan truyền thật — các phần đó chỉ nói ở dạng khái niệm kèm sơ đồ.
-- **Phần khai báo AI** phải khớp mục khai báo trong slide 10 và đề bài.md (mức 2 — đồng sáng tạo).
+
+- **Chuẩn bị trước:** `python3 lab/run_lab.py`; mở sẵn `http://127.0.0.1:5000/`, DevTools Network/Console, `/lab/state`, và file payload trong clipboard.
+- **Payload:** `<script src=http://127.0.0.1:8000/x.js></script>`.
+- **Ảnh cần chụp:** form Edit profile có `48/250`; DevTools Elements có `<script>`; Network có `GET /x.js` + 2 POST; hồ sơ Alice; hồ sơ Boby; `/lab/state`; terminal `27/27 PASS`.
+- **Reset khi quay lại:** mở `http://127.0.0.1:5000/lab/reset`.
+- **Không dựng cảnh** tấn công hệ thống thật. Nếu quá giờ, rút gọn slide 2 và slide 5; giữ nguyên demo bước 2–4.
+- **Khai báo AI** phải khớp slide 10 và `docs/lab_report.md`.

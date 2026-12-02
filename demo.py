@@ -326,7 +326,7 @@ def step_4_worm_simulation(args):
     log_print()
     log_print(UI.bold("  📋 ĐỐI CHIẾU 3 HÀNH VI BẮT BUỘC THEO ĐỀ BÀI:"))
     log_print("     ✓ Hành vi 1: Tự động kết bạn với tài khoản tấn công ('samy').")
-    log_print("     ✓ Hành vi 2: Đổi trường About me thành: 'Tài khoản này đã bị Hack bởi 23001918'.")
+    log_print("     ✓ Hành vi 2: Đổi trường About me thành: 'Tài khoản này đã bị Hack bởi 23001927'.")
     log_print("     ✓ Hành vi 3: Tự động chép lại Payload vào Brief Description (Self-propagation).")
     log_print(UI.green("  => Trạng thái Bước 4: [PASS] Mô phỏng đầy đủ, chuẩn xác 3 hành vi tấn công."))
 

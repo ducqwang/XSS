@@ -2,6 +2,10 @@
 
 > **Trạng thái tài liệu:** Giai đoạn 1 (tài liệu + môi trường mô phỏng).
 > Một số nội dung là **GIẢ ĐỊNH** chưa xác minh trên ứng dụng lab thật — được đánh dấu rõ bằng `⚠️ GIẢ ĐỊNH`.
+>
+> 🆕 **Cập nhật:** Lab cục bộ `lab/` đã hiện thực hoá các endpoint/CSRF token giả lập giống Elgg
+> (`/action/friends/add`, `/action/profile/edit`, `elgg.security.token`) và được kiểm thử end-to-end
+> **27/27 PASS**, xác minh bằng Chromium headless. Hướng dẫn đầy đủ: [lab_report.md](lab_report.md).
 
 ---
 
